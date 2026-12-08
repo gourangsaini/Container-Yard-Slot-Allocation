@@ -51,4 +51,21 @@ public:
             }
         }
         cout << "Container not found!\n";
-    
+    }
+    void display() {
+        cout << "\n--- Yard Occupancy ---\n";
+        for (int i = 0; i < rows * count; i++) {
+            cout << "Slot " << i + 1 << " (Size "
+                 << slots[i].size << "): ";
+            if (slots[i].container.occupied)
+                cout << "Container " << slots[i].container.id;
+            else
+                cout << "Empty";
+            cout << endl;
+        }
+    }
+    ~Yard() {
+        delete[] slots;
+        cout << "\nYard memory released!\n";
+    }
+};
